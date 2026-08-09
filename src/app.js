@@ -2,13 +2,11 @@ const express = require("express");
 
 const app = express();
 
-app.use("/test", (req, res) => {
-    res.send("Listening from server");
-})
+app.get("/user/:userId/:name/:password", (req, res) => {
+    console.log(req.params);
+    res.send({ firstname: "Shagun", lastname: "Gupta" });
+});
 
-app.use("/dashboard", (req, res) => {
-    res.send("Listening.");
-})
 
 app.listen(7777, () => {
     console.log("Server is successfully listening on port 7777")
