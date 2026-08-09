@@ -1,0 +1,24 @@
+{
+  "name": "devtinder-backend",
+  "version": "1.0.0",
+  "description": "tinder for devs",
+  "keywords": [
+    "nodejs",
+    "express"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shagunn12/dev-tinder.git"
+  },
+  "license": "ISC",
+  "author": "Shagun Gupta",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
