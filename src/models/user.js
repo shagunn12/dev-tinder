@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
     gender: {
         type: String,
     },
-    contactNumber: {
+    age: {
         type: Number,
     },
 })

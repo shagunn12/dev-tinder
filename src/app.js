@@ -5,6 +5,26 @@ const User = require('./models/user');
 
 app.use(express.json());
 
+app.get("/user", async (req, res) => {
+    try {
+        const user = await User.findOne({ emailId: req.body.emailId });
+        res.send(user);
+    }
+    catch (err) {
+        res.status(404).send("user not found!");
+    }
+});
+
+app.get("/feed", async (req, res) => {
+    try {
+        const users = await User.find({});
+        res.send(users);
+    }
+    catch (err) {
+        res.status(404).send("Something went wrong!");
+    }
+});
+
 app.post("/signup", async (req, res) => {
     const user = new User(req.body);
     console.log("User created!");
