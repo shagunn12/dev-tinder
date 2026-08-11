@@ -1,30 +1,32 @@
 const express = require("express");
-const { userAuth, adminAuth } = require("./middlewares/auth");
-
+const connectDB = require("./config/database");
 const app = express();
+const User = require('./models/user');
 
-app.use("/user", userAuth);
-
-app.get("/user",
-    (req, res, next) => {
-        res.send("User server");
+app.post("/signup", async (req, res) => {
+    const user = new User({
+        firstName: "Kriday",
+        lastName: "Gupta",
+        password: "kahna@21",
+        emailId: "radha@gmail.com"
+    });
+    console.log("User created!");
+    try {
+        await user.save();
+        res.send("User data added successfully");
     }
-);
-
-app.get("/user",
-    (req, res, next) => {
-        res.send("User server");
+    catch (err) {
+        res.status(400).send("Invalid request!");
     }
-);
+})
 
-app.get("/admin", adminAuth,
-    (req, res, next) => {
-        res.send("Admin server");
-    }
-);
-
-
-
-app.listen(7777, () => {
-    console.log("Server is successfully listening on port 7777");
-});
+connectDB()
+    .then(() => {
+        console.log("Database is succesfully established!");
+        app.listen(7777, () => {
+            console.log("Server is successfully listening on port 7777");
+        });
+    })
+    .catch((err) => {
+        console.error("Database is not connected!");
+    });

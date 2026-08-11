@@ -1,7 +1,7 @@
 const userAuth = (req, res, next) => {
     console.log("User auth getting checked!");
     const token = "xyz";
-    const isUserAuthorizer = token === "xy";
+    const isUserAuthorizer = token === "xyz";
     if (!isUserAuthorizer) {
         res.status(401).send("Denied User");
     }
