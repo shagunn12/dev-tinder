@@ -39,18 +39,18 @@ app.post("/signup", async (req, res) => {
 });
 
 app.post("/login", async (req, res) => {
-    const { emailId, password } = req.body;
     try {
+        const { emailId, password } = req.body;
 
         const user = await User.findOne({ emailId: emailId });
         if (!user) {
             throw new Error("Invalid credentials");
         }
 
-        const isPasswordValid = await bcrypt.compare(password, user.password);
+        const isPasswordValid = await user.validatePassword(password);
 
         if (isPasswordValid) {
-            const token = jwt.sign({ _id: user._id }, "Shagun@1221", { expiresIn: "1d" });
+            const token = await user.getJWT();
             res.cookie("token", token);
             res.send("Logged in successfully");
         }
