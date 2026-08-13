@@ -1,83 +1,83 @@
 const express = require("express");
 const connectDB = require("./config/database");
+const User = require("./models/user");
+const { validateSignUpData } = require("./utils/validation");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const cookieParser = require("cookie-parser");
+const { userAuth } = require("./middlewares/auth");
+const user = require("./models/user");
+
 const app = express();
-const User = require('./models/user');
 
 app.use(express.json());
-
-app.get("/user", async (req, res) => {
-    try {
-        const user = await User.findOne({ emailId: req.body.emailId });
-        res.send(user);
-    }
-    catch (err) {
-        res.status(404).send("user not found!");
-    }
-});
-
-app.get("/feed", async (req, res) => {
-    try {
-        const users = await User.find({});
-        res.send(users);
-    }
-    catch (err) {
-        res.status(404).send("Something went wrong!");
-    }
-});
-
-app.get("/userById", async (req, res) => {
-    res.send(await User.findById("6a7acbcedd11bd46d0cabf8f"));
-})
+app.use(cookieParser());
 
 app.post("/signup", async (req, res) => {
-    const user = new User(req.body);
-    console.log("User created!");
+    const { firstName, lastName, emailId, password, age } = req.body;
     try {
+        // Validation of the data
+        validateSignUpData(req);
+
+        // Encrypt the password
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // Save into DB
+        const user = new User({
+            firstName,
+            lastName,
+            emailId,
+            age,
+            password: passwordHash,
+        });
         await user.save();
         res.send("User data added successfully");
     }
     catch (err) {
         res.status(400).send(err.message);
     }
-})
+});
 
-app.delete("/user", async (req, res) => {
+app.post("/login", async (req, res) => {
+    const { emailId, password } = req.body;
     try {
-        res.send(await User.findByIdAndDelete("6a7ae817da45a52d3b1d0ce3"));
+
+        const user = await User.findOne({ emailId: emailId });
+        if (!user) {
+            throw new Error("Invalid credentials");
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if (isPasswordValid) {
+            const token = jwt.sign({ _id: user._id }, "Shagun@1221", { expiresIn: "1d" });
+            res.cookie("token", token);
+            res.send("Logged in successfully");
+        }
+        else {
+            throw new Error("Invalid credentials");
+        }
     }
     catch (err) {
-        res.send.status(404)("something went wrong!");
+        res.status(400).send("ERROR : " + err.message);
     }
 });
 
-app.patch("/user/:id", async (req, res) => {
+app.get("/profile", userAuth, async (req, res) => {
     try {
-        const data = req.body;
-        const userId = req.params?.id;
-
-        const ALLOWED_UPDATES = ["password", "gender", "about", "skills"];
-
-        const isUpdateAllowed = Object.keys(data).every((k) => ALLOWED_UPDATES.includes(k));
-
-        if (!isUpdateAllowed) {
-            res.status(400).send("Update not allowed!");
-        }
-
-        const user = await User.findOneAndUpdate(
-            { _id: userId },
-            data,
-            {
-                returnDocument: "before",
-                runValidators: true
-            },
-        );
-        console.log(user);
-        res.send("User updated successfully!");
+        const user = req.user;
+        res.send(user);
     }
     catch (err) {
-        res.status(400).send("something went wrong " + err.message);
-    }
-})
+        res.status(400).send("ERROR : " + err.message);
+    };
+});
+
+app.post("/sendConnectionRequest", userAuth, async (req, res) => {
+    const user = req.user;
+
+    res.send(user.firstName + " sent the connection request");
+});
 
 connectDB()
     .then(() => {
