@@ -1,0 +1,57 @@
+const express = require('express');
+const authRouter = express.Router();
+const User = require("../models/user");
+const bcrypt = require("bcrypt");
+const { validateSignUpData } = require("../utils/validation");
+
+authRouter.post("/signup", async (req, res) => {
+    const { firstName, lastName, emailId, password, age } = req.body;
+    try {
+        // Validation of the data
+        validateSignUpData(req);
+
+        // Encrypt the password
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // Save into DB
+        const user = new User({
+            firstName,
+            lastName,
+            emailId,
+            age,
+            password: passwordHash,
+        });
+        await user.save();
+        res.send("User data added successfully");
+    }
+    catch (err) {
+        res.status(400).send(err.message);
+    }
+});
+
+authRouter.post("/login", async (req, res) => {
+    try {
+        const { emailId, password } = req.body;
+
+        const user = await User.findOne({ emailId: emailId });
+        if (!user) {
+            throw new Error("Invalid credentials");
+        }
+
+        const isPasswordValid = await user.validatePassword(password);
+
+        if (isPasswordValid) {
+            const token = await user.getJWT();
+            res.cookie("token", token);
+            res.send("Logged in successfully");
+        }
+        else {
+            throw new Error("Invalid credentials");
+        }
+    }
+    catch (err) {
+        res.status(400).send("ERROR : " + err.message);
+    }
+});
+
+module.exports = authRouter;
