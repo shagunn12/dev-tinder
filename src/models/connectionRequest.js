@@ -18,13 +18,14 @@ const connectionRequestSchema = mongoose.Schema({
     },
 }, { timestamps: true });
 
-connectionRequestSchema.pre("save", function (next) {
+connectionRequestSchema.index({ fromUserId: 1, toUserId: 1 });
+
+connectionRequestSchema.pre("save", function () {
     const connectionRequest = this;
 
     if (connectionRequest.fromUserId.equals(connectionRequest.toUserId)) {
         throw new Error("Cannot send request to oneself");
     }
-    next();
 })
 
 const ConnectionRequest = mongoose.model("ConnectionRequest", connectionRequestSchema);

@@ -6,7 +6,7 @@ const { userAuth } = require("./middlewares/auth");
 const app = express();
 const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
-const requestsRouter = require("./routes/requests");
+const requestsRouter = require("./routes/request");
 
 app.use(express.json());
 app.use(cookieParser());
