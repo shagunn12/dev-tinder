@@ -15,14 +15,14 @@
 
 ## connectionRouter
 
-- POST /connection/request/send/interested/:userId
-- POST /connection/request/send/ignored/:userId
-- POST /connection/request/review/accepted/:requestId
-- POST /connection/request/review/rejected/:requestId
+- POST /connection/request/send/:status/:userId
+- POST /connection/request/review/:status/:requestId
+
+- status : interested, ignored, accepted, rejected
 
 ## userRouter
 
-- GET /user/feed
-- GET /user/connections
 - GET /user/requests/sent
 - GET /user/requests/received
+- GET /user/feed
+- GET /user/connections
