@@ -28,7 +28,10 @@ profileRouter.patch("/profile/edit", userAuth, async (req, res) => {
 
         await user.save();
 
-        res.send(`${user.firstName}, your profile has been updated succesfully!`);
+        res.json({
+            message: `${user.firstName}, your profile has been updated successfully!`,
+            data: user,
+        });
     } catch (err) {
         res.status(401).send("ERROR : " + err.message);
     }

@@ -5,7 +5,7 @@ const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
 
 
-const USER_SAFE_DATA = "firstName lastName age about skills";
+const USER_SAFE_DATA = "firstName lastName age about skills photoUrl";
 
 userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     try {
@@ -15,7 +15,6 @@ userRouter.get("/user/requests/received", userAuth, async (req, res) => {
             toUserId: loggedInUser._id,
             status: "interested"
         }).populate("fromUserId", USER_SAFE_DATA);
-
 
         const data = connectionRequests.map(row => row.fromUserId);
 

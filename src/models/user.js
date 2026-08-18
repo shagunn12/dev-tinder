@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema({
             }
         }
     },
+    photoUrl: {
+        type: String,
+        default: "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp",
+    },
     password: {
         type: String,
         required: true,
@@ -44,7 +48,8 @@ const userSchema = new mongoose.Schema({
             if (!["male", "female", "other"].includes(value)) {
                 throw new Error("Invalid gender data!");
             }
-        }
+        },
+        lowercase: true
     },
     age: {
         type: Number,

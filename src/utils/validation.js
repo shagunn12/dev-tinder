@@ -23,6 +23,7 @@ const validateProfileEditData = (req) => {
         "skills",
         "age",
         "gender",
+        "photoUrl",
     ];
 
     const isUpdateAllowed = Object.keys(req.body).every((key) =>
