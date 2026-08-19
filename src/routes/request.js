@@ -5,7 +5,7 @@ const User = require("../models/user");
 const ConnectionRequest = require("../models/connectionRequest");
 
 requestRouter.post(
-    "/connection/request/send/:status/:toUserId",
+    "/connection/request/send/:toUserId/:status",
     userAuth,
     async (req, res) => {
         try {
@@ -64,7 +64,7 @@ requestRouter.post(
 );
 
 requestRouter.post(
-    "/connection/request/review/:status/:requestId",
+    "/connection/request/review/:requestId/:status",
     userAuth,
     async (req, res) => {
         try {
