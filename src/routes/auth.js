@@ -25,7 +25,7 @@ authRouter.post("/signup", async (req, res) => {
         res.send("User data added successfully");
     }
     catch (err) {
-        res.status(400).send(err.message);
+        res.status(401).send(err.message);
     }
 });
 

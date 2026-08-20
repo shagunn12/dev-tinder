@@ -55,7 +55,7 @@ userRouter.get("/user/connections", userAuth, async (req, res) => {
         })
     }
     catch (err) {
-        res.status(400).send("ERROR: " + err.message);
+        res.status(401).send("ERROR: " + err.message);
     }
 })
 
@@ -86,7 +86,7 @@ userRouter.get("/feed", userAuth, async (req, res) => {
         res.send(users);
     }
     catch (err) {
-        res.status(400).send("ERROR: " + err.message);
+        res.status(401).json({ message: err.message });
     }
 })
 

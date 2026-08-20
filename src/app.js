@@ -1,4 +1,4 @@
-require("dotenv").config(); s
+require("dotenv").config();
 const express = require("express");
 const connectDB = require("./config/database");
 const jwt = require("jsonwebtoken");
@@ -33,7 +33,7 @@ connectDB()
     .then(() => {
         console.log("Database is succesfully established!");
         app.listen(process.env.PORT, () => {
-            console.log("Server is successfully listening on port");
+            console.log("Server is successfully listening on port 7777");
         });
     })
     .catch((err) => {
