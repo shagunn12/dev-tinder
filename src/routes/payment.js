@@ -67,6 +67,8 @@ paymentRouter.post("/payment/webhook", async (req, res) => {
         user.membershipType = payment.notes.membershipType;
         user.isPremium = true;
         await user.save();
+
+        res.status(200).json({ message: "Webhook processed successfully" });
     }
 
     catch (err) {
@@ -75,7 +77,7 @@ paymentRouter.post("/payment/webhook", async (req, res) => {
 
 });
 
-paymentRouter.post("/premium/verify", userAuth, async (req, res) => {
+paymentRouter.get("/premium/verify", userAuth, async (req, res) => {
     const user = req.user.toJSON();
 
     if (user.isPremium) {
