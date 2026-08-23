@@ -68,7 +68,7 @@ paymentRouter.post("/payment/webhook", async (req, res) => {
         user.isPremium = true;
         await user.save();
 
-        res.status(200).json({ message: "Webhook processed successfully" });
+        return res.status(200).json({ message: "Webhook processed successfully" });
     }
 
     catch (err) {
