@@ -1,7 +1,7 @@
 const { SendEmailCommand } = require("@aws-sdk/client-ses");
 const { sesClient } = require("./sesClient");
 
-const createSendEmailCommand = (toAddress, fromAddress) => {
+const createSendEmailCommand = (toAddress, fromAddress, subject, body) => {
     return new SendEmailCommand({
         Destination: {
             ToAddresses: [toAddress],
@@ -11,7 +11,7 @@ const createSendEmailCommand = (toAddress, fromAddress) => {
             Body: {
                 Html: {
                     Charset: "UTF-8",
-                    Data: "<h1>This is the email body</h1>",
+                    Data: `<h1>${body}</h1>`,
                 },
 
                 Text: {
@@ -22,7 +22,7 @@ const createSendEmailCommand = (toAddress, fromAddress) => {
 
             Subject: {
                 Charset: "UTF-8",
-                Data: "Hello World from SES",
+                Data: subject,
             },
         },
 
@@ -30,10 +30,12 @@ const createSendEmailCommand = (toAddress, fromAddress) => {
     });
 };
 
-const run = async () => {
+const run = async (subject, body) => {
     const sendEmailCommand = createSendEmailCommand(
         "shagunn0712@gmail.com",
-        "shagunn0712@gmail.com"
+        "shagunn0712@gmail.com",
+        subject,
+        body
     );
 
     try {

@@ -68,6 +68,14 @@ const userSchema = new mongoose.Schema({
                 throw new Error("Skills cannot be more than 10");
             }
         }
+    },
+    isPremium: {
+        type: Boolean,
+        default: false
+    },
+    membershipType: {
+        type: String,
+        default: "No subscription"
     }
 }, { timestamps: true })
 
