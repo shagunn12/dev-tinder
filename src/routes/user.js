@@ -16,14 +16,11 @@ userRouter.get("/user/requests/received", userAuth, async (req, res) => {
             status: "interested"
         }).populate("fromUserId", USER_SAFE_DATA);
 
-        const data = connectionRequests.map(row => row.fromUserId);
-
         res.json({
             message: "Request received fetched successfully!",
-            data
+            data: connectionRequests,
         });
-    }
-    catch (err) {
+    } catch (err) {
         res.status(400).send("ERROR: " + err.message);
     }
 });

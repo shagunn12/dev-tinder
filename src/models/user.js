@@ -31,7 +31,7 @@ const userSchema = new mongoose.Schema({
     },
     photoUrl: {
         type: String,
-        default: "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp",
+        default: "https://static.vecteezy.com/system/resources/thumbnails/017/800/528/small/user-simple-flat-icon-illustration-vector.jpg",
     },
     password: {
         type: String,
@@ -89,6 +89,12 @@ userSchema.methods.validatePassword = async function (passwordInputByUser) {
     const user = this;
     const isPasswordValid = await bcrypt.compare(passwordInputByUser, user.password);
     return isPasswordValid;
+}
+
+userSchema.methods.toJSON = function () {
+    const user = this.toObject();
+    delete user.password;
+    return user;
 }
 
 module.exports = mongoose.model("User", userSchema);

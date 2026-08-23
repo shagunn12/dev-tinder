@@ -83,7 +83,7 @@ requestRouter.post(
             }
 
             const connectionRequest = await ConnectionRequest.findOne({
-                fromUserId: requestId,
+                _id: requestId,
                 toUserId: user._id,
                 status: "interested",
             });

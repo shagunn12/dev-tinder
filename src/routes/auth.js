@@ -18,14 +18,23 @@ authRouter.post("/signup", async (req, res) => {
             firstName,
             lastName,
             emailId,
+            photoUrl: req.body?.photoUrl,
+            gender: req.body?.gender,
+            about: req.body?.about,
             age,
             password: passwordHash,
         });
         await user.save();
-        res.send("User data added successfully");
+
+        const token = await user.getJWT();
+        res.cookie("token", token);
+        res.json({
+            msg: "Signed up successfully",
+            data: user
+        });
     }
     catch (err) {
-        res.status(401).send(err.message);
+        res.status(400).send(err.message);
     }
 });
 
@@ -43,7 +52,10 @@ authRouter.post("/login", async (req, res) => {
         if (isPasswordValid) {
             const token = await user.getJWT();
             res.cookie("token", token);
-            res.send(user);
+            res.status(200).json({
+                message: "Logged in successfully!",
+                data: user
+            })
         }
         else {
             throw new Error("Invalid credentials");
