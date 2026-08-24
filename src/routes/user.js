@@ -5,7 +5,7 @@ const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
 
 
-const USER_SAFE_DATA = "firstName lastName age about skills photoUrl";
+const USER_SAFE_DATA = "firstName lastName age about skills photoUrl isPremium";
 
 userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     try {
