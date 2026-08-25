@@ -10,6 +10,8 @@ const profileRouter = require("./routes/profile");
 const requestsRouter = require("./routes/request");
 const userRouter = require("./routes/user");
 const paymentRouter = require("./routes/payment");
+const initializeSocket = require("./utils/socket");
+const http = require('http');
 const cors = require('cors');
 require("./utils/cronjob");
 
@@ -32,10 +34,13 @@ app.post("/sendConnectionRequest", userAuth, async (req, res) => {
     res.send(user.firstName + " sent the connection request");
 });
 
+const server = http.createServer(app);
+initializeSocket(server);
+
 connectDB()
     .then(() => {
         console.log("Database is succesfully established!");
-        app.listen(process.env.PORT, () => {
+        server.listen(process.env.PORT, () => {
             console.log("Server is successfully listening on port 7777");
         });
     })
