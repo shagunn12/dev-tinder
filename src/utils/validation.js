@@ -1,5 +1,6 @@
 const validator = require("validator");
 const bcrypt = require("bcrypt");
+const ConnectionRequest = require("../models/connectionRequest");
 
 const validateSignUpData = (req) => {
     const { firstName, lastName, emailId, password } = req.body;
@@ -62,8 +63,27 @@ const validateEditPasswordData = async (req) => {
     return isStrongPassword;
 };
 
+const validateConnection = async (userId, targetUserId) => {
+    const connection = await ConnectionRequest.findOne({
+        status: "accepted",
+        $or: [
+            {
+                fromUserId: userId,
+                toUserId: targetUserId,
+            },
+            {
+                fromUserId: targetUserId,
+                toUserId: userId,
+            },
+        ],
+    });
+
+    return !!connection;
+};
+
 module.exports = {
     validateSignUpData,
     validateProfileEditData,
     validateEditPasswordData,
+    validateConnection
 };

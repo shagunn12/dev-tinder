@@ -11,6 +11,7 @@ const requestsRouter = require("./routes/request");
 const userRouter = require("./routes/user");
 const paymentRouter = require("./routes/payment");
 const initializeSocket = require("./utils/socket");
+const chatRouter = require("./routes/chat");
 const http = require('http');
 const cors = require('cors');
 require("./utils/cronjob");
@@ -26,7 +27,8 @@ app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", requestsRouter);
 app.use("/", userRouter);
-app.use("/", paymentRouter)
+app.use("/", paymentRouter);
+app.use("/", chatRouter);
 
 app.post("/sendConnectionRequest", userAuth, async (req, res) => {
     const user = req.user;
