@@ -2,6 +2,7 @@ const socket = require("socket.io");
 const crypto = require("crypto");
 const Chat = require("../models/chat");
 const { validateConnection } = require("./validation");
+const { socketAuth } = require("../middlewares/auth");
 
 const getSecretRoomId = (userId, targetUserId) => {
     return crypto
@@ -18,9 +19,12 @@ const initializeSocket = (server) => {
         },
     });
 
+    io.use(socketAuth);
+
     io.on("connection", (socket) => {
+        const userId = socket.userId;
         // Join chat room
-        socket.on("joinChat", async ({ firstName, userId, targetUserId }) => {
+        socket.on("joinChat", async ({ targetUserId }) => {
             try {
                 const isConnected = await validateConnection(userId, targetUserId);
 
@@ -42,9 +46,6 @@ const initializeSocket = (server) => {
         socket.on(
             "sendMessage",
             async ({
-                firstName,
-                lastName,
-                userId,
                 targetUserId,
                 message,
             }) => {
@@ -82,11 +83,11 @@ const initializeSocket = (server) => {
 
                     await chat.save();
 
+                    console.log("SAVED CHAT:", chat);
+
                     // Send real-time message
                     io.to(roomId).emit("messageReceived", {
                         senderId: userId,
-                        firstName,
-                        lastName,
                         message,
                     });
                 } catch (err) {
