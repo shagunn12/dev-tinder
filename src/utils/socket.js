@@ -83,8 +83,6 @@ const initializeSocket = (server) => {
 
                     await chat.save();
 
-                    console.log("SAVED CHAT:", chat);
-
                     // Send real-time message
                     io.to(roomId).emit("messageReceived", {
                         senderId: userId,
