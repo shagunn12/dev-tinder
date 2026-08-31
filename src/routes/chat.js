@@ -9,6 +9,8 @@ chatRouter.get("/chat/:targetUserId", userAuth, async (req, res) => {
         const userId = req.user._id;
         const { targetUserId } = req.params;
 
+        // TODO : Pagination
+
         const chat = await Chat.findOne({
             participants: {
                 $all: [userId, targetUserId],
