@@ -54,7 +54,8 @@ requestRouter.post(
             const emailRes = await sendEmail.run("A new friend request from " + user.firstName,
                 `${user.firstName} sent ` +
                 status +
-                ` request to ${toUser.firstName}`);
+                ` request to ${toUser.firstName}`,
+                toUser.emailId);
 
             res.json({
                 message:
