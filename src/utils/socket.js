@@ -18,8 +18,11 @@ const initializeSocket = (server) => {
 
     const io = socket(server, {
         cors: {
-            origin: ["http://localhost:5173",
-                "https://dev-tinder.website"],
+            origin: [
+                "http://localhost:5173",
+                "https://dev-tinder.website",
+                "https://www.dev-tinder.website",
+            ],
             credentials: true,
         },
     });

@@ -16,8 +16,14 @@ const http = require('http');
 const cors = require('cors');
 require("./utils/cronjob");
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://dev-tinder.website",
+    "https://www.dev-tinder.website",
+];
+
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }));
 app.use(express.json());
